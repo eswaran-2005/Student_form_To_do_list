@@ -1,0 +1,150 @@
+<link rel="stylesheet" href="style.css">
+<div class="one">
+<h1></h1>
+
+<center>
+    <h1>STUDENT FORM</h1>
+
+    <form>
+        <table border="2">
+            <tr>
+                <td><b>Name</b></td>
+                <td> <input type="text" id="name"></td>
+            </tr>
+
+            <tr>
+                <td><b>Age</b></td>
+                <td> <input type="number" id="age"> </td>
+            </tr>
+
+            <tr>
+                <td><b>Gender</b></td>
+                <td>
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Course</b></td>
+                <td>
+                    <select id="course">
+                        <option>HTML</option>
+                        <option>CSS</option>
+                        <option>JavaScipt</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>E-mail</b></td>
+                <td> <input type="email" id="Email"> </td>
+            </tr>
+
+        </table>
+        <button class="btn" type="button" onclick="btn()"> Save</button>
+    </form>
+</center>
+
+<center>
+    <table border="2" id="table">
+        <tr>
+            <td><b>Name</b></td>
+            <td><b>Age</b></td>
+            <td><b>Gender</b></td>
+            <td><b>Course</b></td>
+            <td><b>E-Mail</b></td>
+            <td><b>Action</b></td>
+        </tr>
+    </table>
+</center>
+
+<style>
+
+    body{
+        background-color: honeydew;
+    }
+
+    .one{
+        border: 2px solid black;
+        color: red;
+        background-color: lightsteelblue;
+        margin: 150px;
+        padding: 50px;
+    }
+    .btn {
+        background-color: darkturquoise;
+        width: 16%;
+    }
+
+    select{
+        color: red;
+    }
+
+    input{
+        color: red;
+    }
+
+    .delete-btn {
+        background-color: red;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+
+    .delete-btn:hover {
+        background-color: darkred;
+    }
+</style>
+
+<script>
+    function btn() {
+
+        var name = document.getElementById("name").value
+        var age = document.getElementById("age").value
+        var course = document.getElementById("course").value
+        var email = document.getElementById("Email").value
+        var table = document.getElementById("table")
+
+        var gender = document.querySelector('input[name="gender"]:checked')
+
+        if (gender) {
+            gender = gender.value;
+        } else {
+            gender = "No Select";
+        }
+
+        var tr = document.createElement("tr")
+
+        function createTd(text) {
+            var td = document.createElement("td")
+            td.textContent = text;
+            return td;
+        }
+
+        tr.append(createTd(name));
+        tr.append(createTd(age));
+        tr.append(createTd(gender));
+        tr.append(createTd(course));
+        tr.append(createTd(email));
+
+        var tdaction = document.createElement("td")
+        var delBtn = document.createElement("button")
+        delBtn.textContent = "Delete"
+
+        delBtn.className = "delete-btn"   <!-- ⭐ நான் ADD பண்ணிய ONE LINE -->
+
+        delBtn.onclick = function () {
+            tr.remove()
+        }
+
+        tdaction.append(delBtn)
+        tr.append(tdaction)
+
+        table.append(tr)
+
+        document.querySelector("form").reset()
+    }
+</script>
+</div>
